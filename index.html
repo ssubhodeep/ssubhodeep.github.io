@@ -1,233 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://img.youtube.com; font-src https://fonts.gstatic.com; connect-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Subhodeep Sarkar — Senior Android Engineer. 6+ years, 40+ apps live on the Play Store. Real-time BLE systems, FMCSA-compliant fleet apps, zero-crash production.">
-<title>Subhodeep Sarkar · Android Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
-<link rel="stylesheet" href="assets/css/pages.css?v=5">
+  <meta charset="UTF-8">
+  <!--csp-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080a">
+  <title>Subhodeep Sarkar · Senior Software Engineer (Android · Flutter)</title>
+  <meta name="description" content="Subhodeep Sarkar — Senior Software Engineer, Android and Flutter. 6.5+ years, 40+ apps on the Play Store. Step inside an Android phone and explore fintech, real-time fleet systems, zero-crash production apps and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Subhodeep Sarkar · Senior Software Engineer (Android · Flutter)">
+  <meta property="og:description" content="Step inside an Android phone — an interactive 3D portfolio.">
+  <meta property="og:url" content="https://ssubhodeep.github.io/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://ssubhodeep.github.io/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <noscript><style>#app{display:none!important}#classic{display:block!important}</style></noscript>
 </head>
 <body>
+  <div id="classic" class="classic" hidden><!--classic--></div>
 
-<noscript><style>.boot-loader{display:none !important;}</style></noscript>
-<div class="boot-loader" id="bootLoader">
-  <div class="boot-card mono">
-    <div class="boot-bar">
-      <span class="bd bd-r"></span><span class="bd bd-y"></span><span class="bd bd-g"></span>
-      <span class="boot-label">SESSION</span>
+  <div id="app" class="app" data-phase="loading">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <!-- Boot screen -->
+    <section id="boot" class="boot" aria-live="polite">
+      <div class="boot-inner">
+        <p class="boot-brand">subhodeep<span>.dev</span></p>
+        <p class="boot-line"><span class="mono">fastboot</span> · flashing the experience</p>
+        <div class="boot-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <div class="boot-actions">
+          <button type="button" class="btn primary" data-action="power-sound" disabled>Power on <small>with sound</small></button>
+          <button type="button" class="btn ghost" data-action="power-mute" disabled>Power on silently</button>
+        </div>
+        <button type="button" class="link boot-classic" data-action="classic">Skip to the classic portfolio →</button>
+      </div>
+    </section>
+
+    <!-- HUD: an Android-style status bar and prompts -->
+    <header class="statusbar" aria-label="Controls">
+      <a class="brand" href="#" data-action="home">subhodeep<span>.dev</span></a>
+      <div class="status-right">
+        <span class="clock mono" aria-hidden="true">--:--</span>
+        <button type="button" class="icon-btn" data-action="sound" aria-pressed="false" aria-label="Toggle sound"><span class="i-sound"></span></button>
+        <button type="button" class="icon-btn" data-action="menu" aria-expanded="false" aria-controls="drawer" aria-label="Open app drawer"><span class="i-grid"></span></button>
+        <button type="button" class="pill" data-action="classic">Classic view</button>
+      </div>
+    </header>
+
+    <div class="prompt" role="status" aria-live="polite">
+      <span class="prompt-ref mono"></span>
+      <span class="prompt-title"></span>
+      <button type="button" class="btn small primary" data-action="open"><kbd>E</kbd> Open</button>
     </div>
-    <div class="boot-body">
-      <div class="boot-line"><span class="boot-prompt">$</span> <span id="bootCmd"></span></div>
-      <div class="boot-line boot-status" id="bootStatus1">interface <span class="mono">............</span> <span class="ok-text">ok</span></div>
-      <div class="boot-line boot-status" id="bootStatus2">application <span class="boot-cursor">▌</span></div>
+
+    <div class="hint" aria-hidden="true">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+      <span><kbd>Space</kbd> jump</span>
+      <span><kbd>Shift</kbd> boost</span>
+      <span><kbd>M</kbd> map</span>
     </div>
+
+    <div class="minimap" aria-hidden="true"><canvas width="132" height="264"></canvas></div>
+
+    <div class="joystick" aria-hidden="true"><div class="stick"></div></div>
+    <button type="button" class="jump-btn" data-action="jump" aria-label="Jump">↑</button>
+
+    <!-- App drawer: fast travel -->
+    <nav id="drawer" class="drawer" aria-label="Fast travel" hidden>
+      <p class="drawer-title">App drawer <span class="mono">· fast travel</span></p>
+      <ul class="drawer-grid"></ul>
+    </nav>
+
+    <!-- Content panel -->
+    <aside id="panel" class="panel" role="dialog" aria-modal="false" aria-labelledby="panel-title" hidden>
+      <button type="button" class="icon-btn panel-close" data-action="close" aria-label="Close">✕</button>
+      <div class="panel-scroll"></div>
+    </aside>
   </div>
-</div>
 
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<header class="site-nav">
-  <a href="index.html" class="nav-logo">subhodeep<span>.dev</span></a>
-  <nav class="nav-right">
-    <ul class="nav-links">
-      <li><a href="projects/index.html"><span class="n">01</span>Projects</a></li>
-      <li><a href="work/index.html"><span class="n">02</span>Work</a></li>
-      <li><a href="about/index.html"><span class="n">03</span>About</a></li>
-    </ul>
-    <a href="resume.pdf" download class="nav-cta desktop-only">Résumé</a>
-    <a href="contact/index.html" class="nav-cta desktop-only">Get in touch</a>
-    <div class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" role="button" tabindex="0">
-      <span></span><span></span><span></span>
-    </div>
-  </nav>
-</header>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="projects/index.html"><span class="n">01</span>Projects</a>
-  <a href="work/index.html"><span class="n">02</span>Work</a>
-  <a href="about/index.html"><span class="n">03</span>About</a>
-  <a href="contact/index.html"><span class="n">04</span>Contact</a>
-  <a href="resume.pdf" download><span class="n">↓</span>Résumé</a>
-  <div class="mm-footer">
-    <a href="https://github.com/ssubhodeep" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/ssubhodeep/" target="_blank">LinkedIn</a>
-    <a href="mailto:subhodeepsarkar909@gmail.com">Email</a>
-  </div>
-</div>
-
-<main id="main-content">
-
-  <!-- HERO -->
-  <section id="hero" class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow"><span class="dot"></span>Open to opportunities</div>
-        <h1 class="reveal">
-          I build Android apps that <em>hold up</em>, from first commit to <em>zero-crash</em> production.
-        </h1>
-        <p class="lede reveal">
-          Senior Android Engineer with 6+ years and 40+ apps live on the Play Store. Give me the hardest real-time problem in your stack — BLE, live data, compliance-critical systems — and I'll own it end to end.
-        </p>
-        <div class="btn-row reveal">
-          <a href="projects/index.html" class="btn btn-primary">See the work</a>
-          <a href="resume.pdf" download class="btn btn-outline">Résumé</a>
-        </div>
-        <div class="hero-meta reveal">
-          <div><strong>6+</strong> years experience</div>
-          <div><strong>40+</strong> apps on Play Store</div>
-          <div><strong>0%</strong> crash rate in production</div>
-          <div>Kolkata, India</div>
-        </div>
-      </div>
-
-      <div class="phone-stage reveal" aria-hidden="true">
-        <div class="phone-glow"></div>
-        <div class="phone-3d">
-          <div class="phone-face phone-front">
-            <div class="phone-notch"></div>
-            <div class="phone-screen">
-              <div class="ps-status"><span class="dot"></span>ANDROID · LIVE</div>
-              <div>
-                <div class="ps-name">Subhodeep<br>Sarkar</div>
-                <div class="ps-role">Sr. Android Engineer</div>
-              </div>
-              <div class="ps-rule"></div>
-              <div class="ps-stats">
-                <div>6+<span>yrs</span></div>
-                <div>40+<span>apps</span></div>
-                <div>0%<span>crash</span></div>
-              </div>
-            </div>
-            <div class="phone-home-bar"></div>
-          </div>
-          <div class="phone-face phone-back"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="hr">
-
-  <!-- SELECTED WORK -->
-  <section class="container">
-    <div class="section-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
-      <div>
-        <div class="eyebrow"><span class="num">01</span> Selected work</div>
-        <h2>Systems people actually rely on.</h2>
-      </div>
-      <a href="projects/index.html" class="link-arrow">All projects <span class="arrow">→</span></a>
-    </div>
-
-    <div class="work-teaser-grid">
-      <a href="projects/index.html#eld-hos" class="work-teaser reveal">
-        <div class="wt-top"><span class="wt-icon">🚛</span><span class="wt-year">5,000+ drivers</span></div>
-        <div class="wt-body">
-          <div class="wt-name">ELD Mandate HOS App</div>
-          <div class="wt-desc">FMCSA-compliant Hours-of-Service tracking over a real-time BLE link to ELD hardware. 0% ANR, 0% crash rate in daily fleet use.</div>
-        </div>
-      </a>
-      <a href="projects/index.html#eld-portal" class="work-teaser reveal">
-        <div class="wt-top"><span class="wt-icon">🖥️</span><span class="wt-year">1,000+ operators</span></div>
-        <div class="wt-body">
-          <div class="wt-name">ELD Mandate Portal</div>
-          <div class="wt-desc">API-first fleet management platform — web and mobile, driven end to end by REST APIs, with live GPS tracking and geofencing.</div>
-        </div>
-      </a>
-      <a href="projects/index.html#elevate" class="work-teaser reveal">
-        <div class="wt-top"><span class="wt-icon">💬</span><span class="wt-year">Healthcare</span></div>
-        <div class="wt-body">
-          <div class="wt-name">Elevate</div>
-          <div class="wt-desc">Anonymous consultancy chat platform connecting people in recovery with certified counsellors — private, stigma-free, one to one.</div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <hr class="hr">
-
-  <!-- WHAT I DO -->
-  <section class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow"><span class="num">02</span> What I do</div>
-    </div>
-    <div class="num-list">
-      <div class="num-row reveal">
-        <div class="n">01</div>
-        <div>
-          <h3>Mobile product engineering</h3>
-          <p>Real-time Android apps taken from architecture to Play Store release — BLE device integration, MVVM, Clean Architecture, and the CI/CD pipelines that ship them safely.</p>
-        </div>
-      </div>
-      <div class="num-row reveal">
-        <div class="n">02</div>
-        <div>
-          <h3>Reliability at scale</h3>
-          <p>0% ANR and 0% crash rate across 5,000+ daily active users on safety-critical fleet apps — the kind of standard that only shows up when architecture and performance work hold under real production load.</p>
-        </div>
-      </div>
-      <div class="num-row reveal">
-        <div class="n">03</div>
-        <div>
-          <h3>AI-accelerated delivery</h3>
-          <p>GitHub Copilot and AI-assisted workflows built into day-to-day development — running multiple feature tickets in parallel without cutting corners on quality.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="hr">
-
-  <!-- CURRENTLY -->
-  <section class="container">
-    <div class="eyebrow reveal"><span class="num">03</span> Currently</div>
-    <div class="currently-row reveal">
-      <div class="currently-dot"></div>
-      <div>
-        <h2 style="margin-bottom:0.8rem;">Software Engineer II at ELD Mandate Biz.</h2>
-        <p class="lede">Building FMCSA-compliant, BLE-connected Android apps for US trucking fleets — from real-time hardware data pipelines to zero-crash production releases.</p>
-        <div style="margin-top:1.5rem;">
-          <a href="work/index.html" class="link-arrow">See the full path <span class="arrow">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="hr">
-
-  <!-- CONTACT CTA -->
-  <section class="container text-center reveal" style="padding-top:5rem;">
-    <h2 style="margin-bottom:1rem;">Have something worth building?</h2>
-    <p class="lede" style="margin:0 auto 2rem;">Open to Senior Android and full-stack mobile roles.</p>
-    <div class="btn-row" style="justify-content:center;">
-      <a href="contact/index.html" class="btn btn-primary">Get in touch</a>
-    </div>
-  </section>
-
-</main>
-
-<button id="back-to-top" aria-label="Back to top">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
-
-<footer class="site-footer">
-  <div class="foot-copy">© <span id="foot-year">2026</span> Subhodeep Sarkar · Kolkata, India</div>
-  <div class="foot-links">
-    <a href="https://github.com/ssubhodeep" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/ssubhodeep/" target="_blank">LinkedIn</a>
-    <a href="https://www.instagram.com/isubhodeepsarkar" target="_blank">Instagram</a>
-    <a href="mailto:subhodeepsarkar909@gmail.com">Email</a>
-  </div>
-</footer>
-
-<script src="assets/js/main.js?v=5"></script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
